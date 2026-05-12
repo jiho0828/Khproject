@@ -50,4 +50,47 @@
 		STATUS = 'N'
 </select>
 
+<update id="updateMember"
+		parameterType="Map">
+		
+	UPDATE
+		WEB_MEMBER
+	SET
+		USER_NAME = #{ userName }
+	,	EMAIL = #{ email }
+	,	MODIFY_DATE = SYSDATE
+	WHERE
+		USER_NO = #{ userNo }
+	AND
+		STATUS = 'N'
+
+</update>
+
+<select id="selectMember"
+		resultType="member"
+		parameterType="long">
+	
+	SELECT
+		USER_NO
+	,	USER_ID
+	,	USER_NAME
+	,	EMAIL
+	,	ENROLL_DATE
+	,	MODIFY_DATE
+	,	STATUS
+	FROM
+		WEB_MEMBER
+	WHERE
+		USER_NO = #{ userNo }
+	AND
+		STATUS = 'N'
+</select>
+
+
+
+
+
+
+
+
 </mapper>

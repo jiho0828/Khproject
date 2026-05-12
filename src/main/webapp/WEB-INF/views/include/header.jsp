@@ -84,8 +84,12 @@
 </head>
 
 <body id="page-top">
-	
-
+	<c:if test="${ not empty alertMsg }">
+	<script>
+		alert('${alertMsg}');
+	</script>
+	<c:remove var="alertMsg" scope="session" />
+	</c:if>
 
   <!-- Navigation -->
   <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
@@ -107,7 +111,7 @@
             <a class="nav-link js-scroll-trigger" href="#">공지사항</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="">게시판</a>
+            <a class="nav-link js-scroll-trigger" href="http://localhost:8088/Kh/boards.do">게시판</a>
           </li>
           <li class="nav-item">
             <a class="nav-link js-scroll-trigger" href="">사진게시판</a>
@@ -126,11 +130,17 @@
           <c:otherwise>
          
           <li class="nav-item">
-          <a class="nav-link js-scroll-trigger" href="">내정보</a>
+          <a class="nav-link js-scroll-trigger" href="thhp://localhost:8080/Kh/mypage.do">내정보</a>
           </li>
           <li class="nav-item">
-          <a class="nav-link js-scroll-trigger" href="" onclick="">로그아웃</a>
+          <a class="nav-link js-scroll-trigger"  onclick="">로그아웃</a>
           </li>
+          
+          	<script>
+          	function logout(){
+          		location.href = 'http://localhost:8088/Kh/logout.do';
+          	};
+        	  </script>
           </c:otherwise>
           </c:choose>
        

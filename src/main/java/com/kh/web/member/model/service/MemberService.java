@@ -1,5 +1,7 @@
 package com.kh.web.member.model.service;
 
+import java.util.Map;
+
 import org.apache.ibatis.session.SqlSession;
 
 import com.kh.web.common.Template;
@@ -43,4 +45,25 @@ public class MemberService {
 		return loginMember;
 	
 	}
+	
+	public int updateMember(Map<String, String> map) {
+		MemberDto member = null;
+		SqlSession sqlSession = Template.getSqlSession();
+		
+		int result = md.updateMember(sqlSession, map);
+		
+		
+		if(result > 0) {
+			sqlSession.commit();
+			member = md.selectMember(sqlSession, Long.parseLong(map.get("userNo")));
+		}
+		
+		sqlSession.close();
+		
+		return result;
+	}
+	
+	
+	
+	
 }
